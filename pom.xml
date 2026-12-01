@@ -1,0 +1,121 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+  <modelVersion>4.0.0</modelVersion>
+
+  <groupId>io.github.pyspud</groupId>
+  <artifactId>adventofcode</artifactId>
+  <version>2026</version>
+
+  <name>adventofcode2026</name>
+  <url>https://github.com/pyspud/AdventOfCode2026</url>
+
+  <properties>
+    <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+    <release>28</release>
+  </properties>
+
+  <dependencies>
+    <dependency>
+        <groupId>org.junit.jupiter</groupId>
+        <artifactId>junit-jupiter-engine</artifactId>
+        <version>6.1.3</version>
+        <scope>test</scope>
+    </dependency>
+    <dependency>
+      <groupId>org.assertj</groupId>
+      <artifactId>assertj-core</artifactId>
+      <version>3.27.7</version>
+      <scope>test</scope>
+    </dependency>
+    <dependency>
+      <groupId>org.junit.platform</groupId>
+      <artifactId>junit-platform-reporting</artifactId>
+      <version>6.1.3</version>
+      <scope>test</scope>
+    </dependency>
+  </dependencies>
+
+  <build>
+    <pluginManagement>
+      <plugins>
+        <plugin>
+          <artifactId>maven-clean-plugin</artifactId>
+          <version>3.5.0</version>
+        </plugin>
+        <plugin>
+          <artifactId>maven-jar-plugin</artifactId>
+          <version>3.5.1</version>
+        </plugin>
+        <plugin>
+          <artifactId>maven-resources-plugin</artifactId>
+          <version>3.3.1</version>
+        </plugin>
+        <plugin>
+          <artifactId>maven-compiler-plugin</artifactId>
+          <version>3.11.0</version>
+          <configuration>
+            <release>28</release>
+            <compilerArgs>
+                <arg>--enable-preview</arg>
+            </compilerArgs>
+          </configuration>
+        </plugin>
+        <plugin>
+          <artifactId>maven-surefire-plugin</artifactId>
+          <version>3.5.2</version>
+          <dependencies>
+            <dependency>
+              <groupId>me.fabriciorby</groupId>
+              <artifactId>maven-surefire-junit5-tree-reporter</artifactId>
+              <version>2.2.0</version>
+            </dependency>
+          </dependencies>
+          <configuration>
+              <argLine>--enable-preview -XX:+UseZGC -XX:+ZAdaptiveHeapSizing</argLine>
+              <properties>
+                <configurationParameters>
+                  junit.platform.reporting.open.xml.enabled = true
+                  junit.platform.reporting.output.dir = target/surefire-reports
+                  junit.platform.output.capture.stdout = true
+                  junit.platform.output.capture.stderr = true
+                </configurationParameters>
+              </properties>
+              <reportFormat>plain</reportFormat>
+              <consoleOutputReporter>
+                  <disable>true</disable>
+              </consoleOutputReporter>
+              <statelessTestsetInfoReporter
+                      implementation="org.apache.maven.plugin.surefire.extensions.junit5.JUnit5StatelessTestsetInfoTreeReporter">
+              </statelessTestsetInfoReporter>
+          </configuration>
+        </plugin>
+        <plugin>
+          <groupId>org.codehaus.mojo</groupId>
+          <artifactId>exec-maven-plugin</artifactId>
+          <version>3.8.0</version>
+          <configuration>
+            <executable>java</executable>
+            <arguments>
+              <argument>--enable-preview</argument>
+              <argument>-XX:+UseZGC</argument>
+              <argument>-XX:+ZAdaptiveHeapSizing</argument>
+              <argument>-classpath</argument>
+              <classpath/>
+              <argument>io.github.pyspud.adventof.code2026.App</argument>
+            </arguments>
+          </configuration>
+        </plugin>
+        <plugin>
+          <groupId>com.soebes.maven.plugins</groupId>
+          <artifactId>otr4j-maven-plugin</artifactId>
+          <version>0.2.0</version>
+          <configuration>
+            <xmlFile>${project.build.directory}/surefire-reports/open-test-report.xml</xmlFile>
+          </configuration>
+        </plugin>
+      </plugins>
+    </pluginManagement>
+  </build>
+</project>
