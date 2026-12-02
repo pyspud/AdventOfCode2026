@@ -21,7 +21,15 @@ public class DustyShed {
     }
 
     public long multiplyMostCommonIds(int num) {
-        return inputCounts.multiplyMostCommonIds(num);
+        return this.inputCounts.mostCommonIds(num).stream()
+                    .mapToLong(Long::valueOf)
+                    .reduce(1l,(a,b) -> a*b);
+    }
+
+    public long multiplyLeastCommonIds(int num) {
+        return this.inputCounts.leastCommonIds(num).stream()
+                    .mapToLong(Long::valueOf)
+                    .reduce(1l,(a,b) -> a*b);
     }
 
     static class Counts {
@@ -58,11 +66,20 @@ public class DustyShed {
             return new HashSet(mostCommonIds);
         }
         
-        long multiplyMostCommonIds(int num) {
-            var mostCommonIds = mostCommonIds(num);
-            return mostCommonIds.stream()
-                    .mapToLong(Long::valueOf)
-                    .reduce(1l,(a,b) -> a*b);
+        Set<String> leastCommonIds(int num) {
+            if (num > integerCounts.size()) {
+                return integerCounts.keySet();
+            }
+            var values = new TreeSet<Integer>(integerCounts.values());
+            var leastCommonValues = values.stream().limit(num).toList();
+            var leastCommonIds = leastCommonValues.stream()
+                    .flatMap(id -> integerCounts.entrySet().stream()
+                            .filter(e -> e.getValue().equals(id))
+                            .map(Map.Entry::getKey))
+                    .limit(num)
+                    .toList();
+
+            return new HashSet(leastCommonIds);
         }
     }
 }
