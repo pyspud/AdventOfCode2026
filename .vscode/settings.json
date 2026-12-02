@@ -11,5 +11,6 @@
         "surefire",
         "Testset"
     ],
-    "java.configuration.updateBuildConfiguration": "interactive"
+    "java.configuration.updateBuildConfiguration": "interactive",
+    "java.codeGeneration.generateCommentsInMarkdown": true
 }
