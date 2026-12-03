@@ -63,7 +63,7 @@ public class DustyShed {
                     .limit(num)
                     .toList();
 
-            return new HashSet(mostCommonIds);
+            return new HashSet<String>(mostCommonIds);
         }
         
         Set<String> leastCommonIds(int num) {
@@ -79,7 +79,7 @@ public class DustyShed {
                     .limit(num)
                     .toList();
 
-            return new HashSet(leastCommonIds);
+            return new HashSet<String>(leastCommonIds);
         }
     }
 }
