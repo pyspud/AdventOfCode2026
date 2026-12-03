@@ -8,6 +8,7 @@ import java.util.Set;
 import org.junit.jupiter.api.Test;
 
 class TestDustyShed {
+    // Part 1
     // Maybe there's a faster way to find what they're looking for: identify the
     // three most common IDs in the list.
     // 
@@ -50,6 +51,7 @@ class TestDustyShed {
         assertThat(commonIdsMultiple).isEqualTo(186276);
     }
 
+    // Part 2
     // This time, you'll need to identify the three least common IDs in the list. In the example list above,
     // the three least common IDs are 45, 78, and 55; these multiply together to produce 193050.
 

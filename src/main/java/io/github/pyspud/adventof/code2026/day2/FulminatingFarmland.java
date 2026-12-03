@@ -1,5 +1,7 @@
 package io.github.pyspud.adventof.code2026.day2;
 
+import java.util.List;
+
 import io.github.pyspud.adventof.code2026.Utils;
 
 public record FulminatingFarmland(String program){
@@ -12,6 +14,17 @@ public record FulminatingFarmland(String program){
             location = c;
         }
         return sum;
+    }
+
+    public FulminatingFarmland rearrange() {
+        var orderWanted = List.of( "r", "v", "b", "g", "y", "o" );
+        var arrangedProgram = new StringBuilder();
+
+        for (var instruction : orderWanted) {
+            int num = (int) program.chars().filter(c -> c == instruction.codePointAt(0)).count();
+            arrangedProgram.repeat(instruction, num);
+        }
+        return new FulminatingFarmland(arrangedProgram.toString());
     }
 
     public static FulminatingFarmland fromResource(String resource) {

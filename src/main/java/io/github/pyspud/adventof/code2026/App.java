@@ -19,5 +19,7 @@ class App
         var day2 = FulminatingFarmland.fromResource("/io/github/pyspud/adventof/code2026/day2/input.txt");
         var day2part1 = day2.totalDistance();
         IO.println("Starting at a red waypoint, what distance would the program cause the robot to travel? = "+ day2part1);
+        var day2part2 = day2.rearrange().totalDistance();
+        IO.println("Starting at a red waypoint, what distance would the rearranged program cause the robot to travel? = "+ day2part2);
     }
 }
