@@ -26,6 +26,7 @@ class App
         IO.println("--- Day 3: Foggy Forest ---");
         var day3 = FoggyForest.fromResource("/io/github/pyspud/adventof/code2026/day3/input.txt");
         var day3part1 = day3.squares();
-        IO.println("How many squares does the map contain? = "+ day3part1);
+        IO.println("How many squares does the map contain? = " + day3part1);
+        IO.println("Allowing for rotated squares, how many squares does the map contain? = ???"); // TODO Skip for now.
     }
 }

@@ -51,4 +51,9 @@ public class FoggyForest {
                 .mapToInt(this::squaresFrom)
                 .sum();
     }
+
+    public int rotatedSquares() {
+        // TODO Skip for now.
+        return 0;
+    }
 }
