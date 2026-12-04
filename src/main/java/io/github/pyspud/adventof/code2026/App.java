@@ -2,6 +2,7 @@ package io.github.pyspud.adventof.code2026;
 
 import io.github.pyspud.adventof.code2026.day1.DustyShed;
 import io.github.pyspud.adventof.code2026.day2.FulminatingFarmland;
+import io.github.pyspud.adventof.code2026.day3.FoggyForest;
 
 class App 
 {
@@ -21,5 +22,10 @@ class App
         IO.println("Starting at a red waypoint, what distance would the program cause the robot to travel? = "+ day2part1);
         var day2part2 = day2.rearrange().totalDistance();
         IO.println("Starting at a red waypoint, what distance would the rearranged program cause the robot to travel? = "+ day2part2);
+
+        IO.println("--- Day 3: Foggy Forest ---");
+        var day3 = FoggyForest.fromResource("/io/github/pyspud/adventof/code2026/day3/input.txt");
+        var day3part1 = day3.squares();
+        IO.println("How many squares does the map contain? = "+ day3part1);
     }
 }
